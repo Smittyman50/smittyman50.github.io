@@ -1,6 +1,6 @@
 ---
 layout: default
-last_updated: 2026-10-13
+last_updated: 2026-12-10
 ---
 
 **Engineering and Technology Executive** | **Mission-Critical Systems** | **Cloud, Automation, Networking & AI/ML**
@@ -29,6 +29,10 @@ This site is organized into a few focus areas:
 
 ## 📰 Articles & Thought Leadership
 
+- [Running the Board: How GTD, a Second Brain, and Kanban Shaped My Agent System](https://www.linkedin.com/pulse/running-board-how-gtd-second-brain-kanban-shaped-my-agent-mike-smith-gn6xc)
+- [Trace Before You Trust: Using OpenTelemetry to See What My AI Agents Are Actually Doing](https://www.linkedin.com/pulse/trace-before-you-trust-using-opentelemetry-see-what-my-mike-smith-etyve)
+- [A Second Brain for Your Agents: What Tiago Forte Teaches Us About AI Memory](https://www.linkedin.com/pulse/second-brain-your-agents-what-tiago-forte-teaches-us-ai-mike-smith-vgcke)
+- [Getting Agents Done: What David Allen Taught Me About Designing AI Agents](https://www.linkedin.com/pulse/getting-agents-done-what-david-allen-taught-me-designing-mike-smith-xb8ie)
 - [Evidence Before Electrons: Building a Local, Agent-Driven Workflow for Designing Hardware in KiCad](https://www.linkedin.com/pulse/evidence-before-electrons-building-local-agent-driven-mike-smith-forpe)
 - [From Commit to Pi: Network Booting and Role-Based Provisioning for Raspberry Pi 5 with Gitea Actions](https://www.linkedin.com/pulse/from-commit-pi-network-booting-role-based-raspberry-5-mike-smith-fouue)
 - [From Commits to Controllers: Treating Identity Infrastructure as Code in My Home Lab](https://www.linkedin.com/pulse/from-commits-controllers-treating-identity-code-my-home-mike-smith-k360e)
