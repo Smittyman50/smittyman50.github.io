@@ -27,6 +27,21 @@ This site is organized into a few focus areas:
 
 ---
 
+## 📖 Published Work
+
+<div class="book-feature">
+  <a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already-ebook/dp/B0HV168TH3" target="_blank" rel="noopener noreferrer">
+    <img src="{{ '/images/books/leading-the-swarm.jpg' | relative_url }}" alt="Cover of Leading the Swarm by Michael J. Smith">
+  </a>
+  <div>
+    <p><strong><a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already-ebook/dp/B0HV168TH3" target="_blank" rel="noopener noreferrer">Leading the Swarm: How to Manage AI Agents with the Practices You Already Know</a></strong></p>
+    <p>A guide for IT, engineering and business leaders on making AI agents dependable with the practices they already know: clear delegation, next actions, WIP limits, approvals before changes, separation of duty, and audits. It draws on a real multi-agent build, including what failed first.</p>
+    <p><a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already-ebook/dp/B0HV168TH3" target="_blank" rel="noopener noreferrer">Available on Amazon (Kindle)</a> · December 2026 · <a href="https://github.com/Smittyman50/agent-hq" target="_blank" rel="noopener noreferrer">Companion repo: Agent HQ</a></p>
+  </div>
+</div>
+
+---
+
 ## 📰 Articles & Thought Leadership
 
 - [Running the Board: How GTD, a Second Brain, and Kanban Shaped My Agent System](https://www.linkedin.com/pulse/running-board-how-gtd-second-brain-kanban-shaped-my-agent-mike-smith-gn6xc)
