@@ -1,6 +1,6 @@
 ---
 layout: default
-last_updated: 2026-10-13
+last_updated: 2026-12-10
 ---
 
 [← Back to Home](./index.md)
@@ -14,6 +14,7 @@ This section highlights my hands-on work in applied machine learning and model d
 | **Emotion Recognition (CNN)** | Convolutional neural network trained on labeled facial expressions with reproducible pipeline + artifact management. | TensorFlow, Keras, NumPy, scikit-learn | [GitHub](https://github.com/Smittyman50/Emotion-Recognition-CNN) |
 | **Text Emotion Classifier** | Classical ML with TF-IDF + MNB, model promotion using macro-F1 leaderboard. | Python, scikit-learn | [GitHub](https://github.com/Smittyman50/Text-Emotion-NB) |
 | **KiCad AI** | Evidence-gated multi-agent pipeline from requirements to reviewed KiCad schematic and placed PCB; LLMs transform, deterministic code verifies and drives KiCad. | Python, PydanticAI, LangGraph, Ollama, MCP, KiCad | [GitHub](https://github.com/Smittyman50/kicad-ai) |
+| **Agent HQ** | Self-hosted multi-agent platform with supervisor delegation, crash-safe job queues across worker pools, Kanban standing goals, MCP tools with per-tool approvals, and MQTT-triggered agents for homelab automation. | Python, FastAPI, LangGraph, PydanticAI, Angular, Postgres, Valkey, MQTT, MCP | [GitHub](https://github.com/Smittyman50/agent-hq) |
 
 <div class="page-footer">
   <a class="page-back" href="{{ '/' | relative_url }}">← Back to Home</a>
