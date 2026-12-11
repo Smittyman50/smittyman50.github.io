@@ -1,6 +1,6 @@
 ---
 layout: default
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 ---
 
 **Engineering and Technology Executive** | **Mission-Critical Systems** | **Cloud, Automation, Networking & AI/ML**
@@ -36,7 +36,7 @@ This site is organized into a few focus areas:
   <div>
     <p><strong><a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already-ebook/dp/B0HV168TH3" target="_blank" rel="noopener noreferrer">Leading the Swarm: How to Manage AI Agents with the Practices You Already Know</a></strong></p>
     <p>A guide for IT, engineering and business leaders on making AI agents dependable with the practices they already know: clear delegation, next actions, WIP limits, approvals before changes, separation of duty, and audits. It draws on a real multi-agent build, including what failed first.</p>
-    <p><a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already-ebook/dp/B0HV168TH3" target="_blank" rel="noopener noreferrer">Available on Amazon (Kindle)</a> · December 2026 · <a href="https://github.com/Smittyman50/agent-hq" target="_blank" rel="noopener noreferrer">Companion repo: Agent HQ</a></p>
+    <p>Available on Amazon in <a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already-ebook/dp/B0HV168TH3" target="_blank" rel="noopener noreferrer">Kindle</a> and <a href="https://www.amazon.com/Leading-Swarm-Manage-Practices-Already/dp/B0HVKVX2DR" target="_blank" rel="noopener noreferrer">paperback</a> · December 2026 · <a href="https://github.com/Smittyman50/agent-hq" target="_blank" rel="noopener noreferrer">Companion repo: Agent HQ</a></p>
   </div>
 </div>
 
