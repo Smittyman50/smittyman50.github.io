@@ -50,7 +50,14 @@ This structure keeps traffic organized and provides clear separation between tru
 
 CAPsMAN manages SSIDs, security settings, channel assignments, and power levels for all access points. VRRP is configured for the controller IP to keep AP management available during maintenance on my MikroTik CRS switches.
 
-![CAPsMAN VRRP Configuration](./images/network/CAPsMAN.png)
+<iframe
+  src="./diagrams/homelab/wireless-capsman.html"
+  title="SmittyNet Wireless: CAPsMAN with VRRP (interactive diagram)"
+  loading="lazy"
+  style="width: 100%; height: 720px; border: 0; border-radius: 8px;"
+></iframe>
+
+*[Open the wireless diagram full screen](./diagrams/homelab/wireless-capsman.html).*
 
 ---
 

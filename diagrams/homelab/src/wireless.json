@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SmittyNet Wireless \u00b7 CAPsMAN with VRRP",
+    "locale": "en",
+    "output": "out/wireless-capsman.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 7,
+    "cellW": 150,
+    "gapX": 24
+  },
+  "components": [
+    {
+      "id": "primary",
+      "type": "backend",
+      "label": "SmittyNetL2-Sw1",
+      "sublabel": "Primary CAPsMAN \u00b7 192.168.2.11",
+      "tag": "VRRP master",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "backup",
+      "type": "backend",
+      "label": "SmittyNetL3-Sw1",
+      "sublabel": "Backup CAPsMAN \u00b7 192.168.2.1",
+      "tag": "VRRP backup",
+      "row": 0,
+      "col": 5
+    },
+    {
+      "id": "vip",
+      "type": "security",
+      "label": "CAPsMAN VIP",
+      "sublabel": "VRRP \u00b7 192.168.2.100",
+      "explanation": "Access points always manage to the VRRP virtual address. When the primary switch is down for maintenance, the backup takes over the address and AP management continues.",
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "ap11",
+      "type": "frontend",
+      "label": "SmittyNetAP-1-1",
+      "sublabel": "cAP ax \u00b7 192.168.2.21",
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "ap12",
+      "type": "frontend",
+      "label": "SmittyNetAP-1-2",
+      "sublabel": "cAP ax \u00b7 192.168.2.22",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "apb1",
+      "type": "frontend",
+      "label": "SmittyNetAP-B-1",
+      "sublabel": "cAP ax \u00b7 192.168.2.23",
+      "row": 2,
+      "col": 4
+    },
+    {
+      "id": "apb2",
+      "type": "frontend",
+      "label": "SmittyNetAP-B-2",
+      "sublabel": "cAP ax \u00b7 192.168.2.24",
+      "row": 2,
+      "col": 5
+    },
+    {
+      "id": "apo1",
+      "type": "frontend",
+      "label": "SmittyNetAP-O-1",
+      "sublabel": "wAP ax \u00b7 outdoor",
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "apo2",
+      "type": "frontend",
+      "label": "SmittyNetAP-O-2",
+      "sublabel": "wAP ax \u00b7 192.168.2.26",
+      "row": 2,
+      "col": 6
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "VRRP cluster \u00b7 MGMT VLAN 10",
+      "wraps": [
+        "primary",
+        "backup",
+        "vip"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "CAPsMAN-managed access points",
+      "wraps": [
+        "ap11",
+        "ap12",
+        "apb1",
+        "apb2",
+        "apo1",
+        "apo2"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "primary",
+      "to": "vip",
+      "label": "active",
+      "variant": "emphasis"
+    },
+    {
+      "from": "backup",
+      "to": "vip",
+      "label": "standby",
+      "variant": "dashed"
+    },
+    {
+      "from": "vip",
+      "to": "ap11",
+      "label": "CAPsMAN",
+      "variant": "security"
+    },
+    {
+      "from": "vip",
+      "to": "ap12",
+      "variant": "security"
+    },
+    {
+      "from": "vip",
+      "to": "apb1",
+      "variant": "security"
+    },
+    {
+      "from": "vip",
+      "to": "apb2",
+      "variant": "security"
+    },
+    {
+      "from": "vip",
+      "to": "apo1",
+      "variant": "security"
+    },
+    {
+      "from": "vip",
+      "to": "apo2",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Control plane (centrally switched)",
+      "items": [
+        "CAPsMAN pushes SSIDs, security, channels and power to every AP",
+        "APs manage to the VRRP address, so either switch can serve as controller"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Data plane (locally switched)",
+      "items": [
+        "Client traffic is bridged at each AP onto its VLAN",
+        "Wireless traffic never hairpins through the controller"
+      ]
+    }
+  ]
+}
