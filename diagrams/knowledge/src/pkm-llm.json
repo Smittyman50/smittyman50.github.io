@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Obsidian + Local LLM Architecture",
+    "locale": "en",
+    "output": "out/pkm-local-llm.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "notes",
+      "type": "frontend",
+      "label": "Obsidian vault",
+      "sublabel": "PARA + permanent notes"
+    },
+    {
+      "id": "companion",
+      "type": "frontend",
+      "label": "Companion plugin",
+      "sublabel": "inline autocomplete"
+    },
+    {
+      "id": "textgen",
+      "type": "frontend",
+      "label": "Text Generator plugin",
+      "sublabel": "custom prompts"
+    },
+    {
+      "id": "stacks",
+      "type": "database",
+      "label": "Msty Knowledge Stacks",
+      "sublabel": "embeddings + RAG"
+    },
+    {
+      "id": "msty",
+      "type": "frontend",
+      "label": "Msty.AI",
+      "sublabel": "contextual retrieval"
+    },
+    {
+      "id": "basalt",
+      "type": "backend",
+      "label": "Basalt on Einstein",
+      "sublabel": "Inkling 2 Mini \u00b7 Gemma 4 \u00b7 Qwen 4",
+      "tag": "homelab",
+      "explanation": "Basalt is a local inference engine for NVIDIA Blackwell GPUs, running on Einstein, a dedicated physical server with an RTX 5060 Ti (16 GB). It serves Inkling 2 Mini, Gemma 4 and Qwen 4 over OpenAI- and Anthropic-compatible APIs. It replaced Ollama and Open WebUI."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Obsidian",
+      "wraps": [
+        "notes",
+        "companion",
+        "textgen"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Home lab \u00b7 Servers VLAN",
+      "wraps": [
+        "basalt"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "notes",
+      "to": "companion",
+      "label": "context"
+    },
+    {
+      "from": "notes",
+      "to": "textgen",
+      "label": "prompts"
+    },
+    {
+      "from": "companion",
+      "to": "basalt",
+      "label": "OpenAI API",
+      "variant": "emphasis"
+    },
+    {
+      "from": "textgen",
+      "to": "basalt",
+      "label": "OpenAI API",
+      "variant": "emphasis"
+    },
+    {
+      "from": "notes",
+      "to": "stacks",
+      "label": "permanent notes",
+      "variant": "dashed"
+    },
+    {
+      "from": "stacks",
+      "to": "msty",
+      "label": "RAG context"
+    },
+    {
+      "from": "msty",
+      "to": "basalt",
+      "label": "OpenAI API",
+      "variant": "emphasis"
+    }
+  ]
+}

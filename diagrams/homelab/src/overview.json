@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SmittyNet Home Lab Overview",
+    "locale": "en",
+    "output": "out/homelab-overview.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "wan", "type": "external", "label": "Starlink", "sublabel": "WAN uplink" },
+    { "id": "sw1", "type": "security", "label": "SmittyNetL3-Sw1", "sublabel": "CRS326 routing + firewall", "tag": "core",
+      "explanation": "MikroTik CRS326-24G-2S+. Inter-VLAN routing, IPv4/IPv6 firewall, DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu." },
+    { "id": "sw2", "type": "backend", "label": "SmittyNetL2-Sw1", "sublabel": "CRS326 switching + CAPsMAN", "tag": "core",
+      "explanation": "MikroTik CRS326-24G-2S+ joined to Sw1 by a bonded fiber link. Primary CAPsMAN controller (VRRP shared address) for all access points, and trunks VLANs to the lab hosts and edge switches." },
+    { "id": "edge", "type": "frontend", "label": "Edge switches + APs", "sublabel": "clients, IoT, media, guest", "tag": "VLAN 20-24" },
+    { "id": "pve", "type": "backend", "label": "Proxmox VE cluster", "sublabel": "PVE-1/2/3 · 192.168.3.11-13", "tag": "drilldown",
+      "href": "homelab-proxmox.html" },
+    { "id": "nas", "type": "database", "label": "Reboot · TrueNAS SCALE", "sublabel": "ZFS + apps + VMs · 192.168.3.5", "tag": "drilldown",
+      "href": "homelab-truenas.html" },
+    { "id": "einstein", "type": "backend", "label": "Einstein · Basalt", "sublabel": "RTX 5060 Ti 16GB · 192.168.3.20", "tag": "local AI",
+      "explanation": "Dedicated physical GPU server: NVIDIA GeForce RTX 5060 Ti (16 GB GDDR7), 32 GB DDR5. Runs Basalt, a local LLM inference engine for Blackwell GPUs that serves OpenAI- and Anthropic-compatible APIs. Replaced Ollama. Current models: Inkling 2 Mini, Gemma 4 and Qwen 4." },
+    { "id": "pis", "type": "security", "label": "Raspberry Pi services", "sublabel": "DNS, DHCP, PKI, monitoring, logging", "tag": "drilldown",
+      "href": "homelab-pis.html" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "SmittyNet core", "wraps": ["sw1", "sw2"] },
+    { "kind": "security-group", "label": "Servers VLAN 21 · 192.168.3.0/24", "wraps": ["pve", "nas", "einstein", "pis"] }
+  ],
+  "connections": [
+    { "from": "wan", "to": "sw1", "label": "Internet", "variant": "emphasis" },
+    { "from": "sw1", "to": "sw2", "label": "LACP fiber" , "variant": "emphasis"},
+    { "from": "sw2", "to": "edge", "label": "VLAN trunks" },
+    { "from": "sw2", "to": "pve", "label": "LACP trunks" },
+    { "from": "sw2", "to": "nas", "label": "LACP trunk" },
+    { "from": "sw2", "to": "einstein", "label": "VLAN 21" },
+    { "from": "sw2", "to": "pis", "label": "VLAN 21" },
+    { "from": "pve", "to": "einstein", "label": "LLM API", "variant": "dashed" },
+    { "from": "pve", "to": "nas", "label": "NFS / iSCSI", "variant": "dashed" },
+    { "from": "sw1", "to": "pis", "label": "NetFlow, syslog, DHCP relay", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Platforms", "items": ["Proxmox: general LXC and VM workloads, including Agent HQ", "TrueNAS: storage plus Git, CI runners, registry and backups", "Einstein: physical GPU server for local inference", "Pis: core infrastructure kept off the virtualization stack"] },
+    { "dot": "emerald", "title": "Explore", "items": ["Click a platform tagged drilldown to open its detail view", "Click any node for its details"] }
+  ]
+}

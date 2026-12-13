@@ -1,6 +1,6 @@
 ---
 layout: default
-last_updated: 2025-12-13
+last_updated: 2026-12-12
 ---
 
 [← Back to Home](./index.md)
@@ -133,25 +133,29 @@ AI plays a central role in accelerating synthesis and retrieval.
 - Embedding-based semantic search  
 - Knowledge stack querying  
 - Automatic resurfacing of related notes  
-- Local inference through OpenWebUI/Ollama  
+- Local inference through Basalt  
 
 ### **Local LLM Integration (Homelab)**
 Running models such as:
 
-- DeepSeek-R1  
-- LLaMA variants  
-- Code-oriented models  
-- Lightweight reasoning models  
+- Inkling 2 Mini  
+- Gemma 4  
+- Qwen 4  
 
 via:
 
-- Proxmox VMs & LXCs  
-- OpenWebUI  
-- Ollama API endpoints
+- Einstein, a dedicated GPU server (RTX 5060 Ti, 16 GB VRAM)  
+- [Basalt](https://github.com/jesdga95/basalt), a local inference engine for NVIDIA Blackwell GPUs  
+- Basalt's OpenAI- and Anthropic-compatible API endpoints
 
-![Local LLM Architecture Diagram](./images/knowledge/local-llm-architecture.png)
+<iframe
+  src="./diagrams/knowledge/pkm-local-llm.html"
+  title="Obsidian + Local LLM Architecture (interactive diagram)"
+  loading="lazy"
+  style="width: 100%; height: 820px; border: 0; border-radius: 8px;"
+></iframe>
 
-*Figure: Integration between Obsidian, Msty, Companion, and local LLMs running in my home network.*
+*Figure: Integration between Obsidian, Msty, Companion, Text Generator, and local LLMs served by Basalt in my home lab. [Open full screen](./diagrams/knowledge/pkm-local-llm.html).*
 
 ---
 
@@ -204,8 +208,7 @@ Captures:
 - **PARA organizational structure**  
 - **Text Generator & Companion plugins**  
 - **Msty.AI retrieval engine**  
-- **Local LLMs via Ollama**  
-- **OpenWebUI**  
+- **Local LLMs via Basalt**  
 - **Proxmox VE & TrueNAS SCALE**  
 - **Incus & LXC containers**  
 - **Python utilities for automated note processing**

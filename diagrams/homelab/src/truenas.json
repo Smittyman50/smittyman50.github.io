@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Reboot \u00b7 TrueNAS SCALE Workloads",
+    "locale": "en",
+    "output": "out/homelab-truenas.html",
+    "parentHref": "homelab-overview.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "gitgard",
+      "type": "backend",
+      "label": "Gitgard",
+      "sublabel": "container \u00b7 Git repos \u00b7 .14"
+    },
+    {
+      "id": "blurr",
+      "type": "backend",
+      "label": "Blurr",
+      "sublabel": "container \u00b7 Gitea runner \u00b7 .23"
+    },
+    {
+      "id": "wheeljack",
+      "type": "backend",
+      "label": "Wheeljack",
+      "sublabel": "VM \u00b7 Gitea runner \u00b7 .25"
+    },
+    {
+      "id": "ratchet",
+      "type": "database",
+      "label": "Ratchet",
+      "sublabel": "VM \u00b7 Harbor registry \u00b7 .24"
+    },
+    {
+      "id": "ironhide",
+      "type": "frontend",
+      "label": "Ironhide",
+      "sublabel": "VM \u00b7 web + TFTP \u00b7 .26"
+    },
+    {
+      "id": "jellyfin",
+      "type": "frontend",
+      "label": "Jellyfin",
+      "sublabel": "app \u00b7 media \u00b7 .9"
+    },
+    {
+      "id": "minio",
+      "type": "database",
+      "label": "MinIO + Console",
+      "sublabel": "app \u00b7 S3 object storage"
+    },
+    {
+      "id": "rewind",
+      "type": "backend",
+      "label": "Rewind",
+      "sublabel": "container \u00b7 Proxmox backup \u00b7 .7"
+    },
+    {
+      "id": "ravage",
+      "type": "backend",
+      "label": "Ravage",
+      "sublabel": "container \u00b7 host backup \u00b7 .19"
+    },
+    {
+      "id": "zfs",
+      "type": "database",
+      "label": "ZFS pools",
+      "sublabel": "datasets, snapshots, NFS/iSCSI"
+    },
+    {
+      "id": "pve",
+      "type": "external",
+      "label": "Proxmox cluster",
+      "sublabel": "PVE-1/2/3"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Reboot \u00b7 TrueNAS SCALE \u00b7 192.168.3.5",
+      "wraps": [
+        "gitgard",
+        "blurr",
+        "wheeljack",
+        "ratchet",
+        "ironhide",
+        "jellyfin",
+        "minio",
+        "rewind",
+        "ravage",
+        "zfs"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "gitgard",
+      "to": "blurr",
+      "label": "CI jobs",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gitgard",
+      "to": "wheeljack",
+      "label": "CI jobs",
+      "variant": "emphasis"
+    },
+    {
+      "from": "wheeljack",
+      "to": "ratchet",
+      "label": "push images"
+    },
+    {
+      "from": "pve",
+      "to": "rewind",
+      "label": "host backups",
+      "variant": "dashed"
+    },
+    {
+      "from": "rewind",
+      "to": "zfs",
+      "label": "store"
+    },
+    {
+      "from": "ravage",
+      "to": "zfs",
+      "label": "store"
+    },
+    {
+      "from": "minio",
+      "to": "zfs",
+      "label": "objects"
+    },
+    {
+      "from": "jellyfin",
+      "to": "zfs",
+      "label": "media"
+    },
+    {
+      "from": "zfs",
+      "to": "pve",
+      "label": "NFS / iSCSI"
+    }
+  ]
+}

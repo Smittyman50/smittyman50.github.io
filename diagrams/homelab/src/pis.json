@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Raspberry Pi Infrastructure Services",
+    "locale": "en",
+    "output": "out/homelab-pis.html",
+    "parentHref": "homelab-overview.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "net", "type": "external", "label": "MikroTik core + lab hosts", "sublabel": "all VLANs" },
+    { "id": "primus", "type": "security", "label": "Primus", "sublabel": "Technitium DNS · Kea DHCP · .3" },
+    { "id": "hades", "type": "security", "label": "Hades", "sublabel": "step-ca ACME · .8" },
+    { "id": "uatu", "type": "backend", "label": "Uatu", "sublabel": "Zabbix · ntopng · netflow2ng · .28" },
+    { "id": "perceptor", "type": "messagebus", "label": "Perceptor", "sublabel": "Graylog · OTel · Phoenix · MQTT · .10",
+      "explanation": "Graylog centralized logging, an OpenTelemetry collector, Arize Phoenix for LLM tracing and evaluation, and Mosquitto MQTT." },
+    { "id": "wpsd", "type": "frontend", "label": "WPSD", "sublabel": "DMR hotspot · .109" }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Raspberry Pi 5 hosts · Servers VLAN", "wraps": ["primus", "hades", "uatu", "perceptor", "wpsd"] }
+  ],
+  "connections": [
+    { "from": "net", "to": "primus", "label": "DNS + DHCP (relay)", "variant": "emphasis" },
+    { "from": "net", "to": "hades", "label": "ACME certs", "variant": "security" },
+    { "from": "net", "to": "uatu", "label": "NetFlow + SNMP/agent", "variant": "dashed" },
+    { "from": "net", "to": "perceptor", "label": "syslog, OTLP, MQTT", "variant": "dashed" }
+  ]
+}

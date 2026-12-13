@@ -1,61 +1,24 @@
 ---
 layout: default
-last_updated: 2026-01-06
+last_updated: 2026-12-12
 ---
 
 [← Back to Home](./index.md)
 
 # Home Network & Home Lab
 
-This page outlines the design of my home network (SmittyNet) and the home lab that runs inside it. The diagram below shows the overall layout, including the switching and routing foundation, the VLAN structure, and how the lab systems connect.
+This page outlines the design of my home network (SmittyNet) and the home lab that runs inside it. The interactive diagram below shows how the core MikroTik network connects the lab platforms: the Proxmox cluster, the TrueNAS SCALE server, the Einstein GPU server, and the Raspberry Pi infrastructure services.
 
-<div class="diagram-viewer">
-  <div class="diagram-controls">
-    <button type="button" id="diag-zoom-in">Zoom In</button>
-    <button type="button" id="diag-zoom-out">Zoom Out</button>
-    <button type="button" id="diag-reset">Reset</button>
-  </div>
-
-  <div id="diagram-container">
-    <img
-      id="diagram-image"
-      class="diagram-viewer-img"
-      src="./images/network/home-network-lab-overview.png"
-      alt="Home Network & Lab Architecture Diagram"
-    />
-  </div>
+<div class="diagram-embed">
+  <iframe
+    src="./diagrams/homelab/homelab-overview.html"
+    title="SmittyNet Home Lab Overview (interactive diagram)"
+    loading="lazy"
+    style="width: 100%; height: 820px; border: 0; border-radius: 8px;"
+  ></iframe>
 </div>
 
-<!-- Panzoom library -->
-<script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.1/dist/panzoom.min.js"></script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const container = document.getElementById('diagram-container');
-    const image     = document.getElementById('diagram-image');
-
-    const zoomInBtn  = document.getElementById('diag-zoom-in');
-    const zoomOutBtn = document.getElementById('diag-zoom-out');
-    const resetBtn   = document.getElementById('diag-reset');
-
-    const panzoom = Panzoom(image, {
-      maxScale: 10,
-      minScale: 1,
-      contain: 'outside'
-    });
-
-    container.addEventListener('wheel', function (event) {
-      event.preventDefault();
-      panzoom.zoomWithWheel(event);
-    }, { passive: false });
-
-    zoomInBtn.addEventListener('click', () => panzoom.zoomIn());
-    zoomOutBtn.addEventListener('click', () => panzoom.zoomOut());
-    resetBtn.addEventListener('click', () => panzoom.reset());
-  });
-</script>
-
-*Use the controls above to zoom and pan around the diagram. Scroll the mouse wheel over the diagram to zoom, and drag to pan.*
+*Click any component for details. Platforms tagged "drilldown" open a detail view of their workloads. [Open the diagram full screen](./diagrams/homelab/homelab-overview.html), or jump straight to the [Proxmox](./diagrams/homelab/homelab-proxmox.html), [TrueNAS](./diagrams/homelab/homelab-truenas.html), or [Raspberry Pi](./diagrams/homelab/homelab-pis.html) views. Diagrams built with [Archify](https://github.com/tt-a1i/archify).*
 
 ---
 
@@ -93,61 +56,72 @@ CAPsMAN manages SSIDs, security settings, channel assignments, and power levels 
 
 ## Home Lab
 
-The home lab sits on top of SmittyNet and provides compute and storage for development work, local AI inference, PKM automation, and general experimentation.
+The home lab sits on top of SmittyNet and provides compute and storage for development work, local AI inference, agent workloads, PKM automation, and general experimentation. Workloads are spread across four platforms: a Proxmox cluster, a TrueNAS SCALE server, a dedicated GPU server for local inference, and a set of Raspberry Pis that run the core infrastructure services.
 
-### Compute (Proxmox and Raspberry Pi Systems)
+### Proxmox Cluster
 
-The lab runs on a Proxmox virtualization stack supported by several Raspberry Pi devices that are used for lightweight experimentation and standalone services.
+A three-node Proxmox VE cluster (SmittyNet-PVE-1, -2, and -3) runs general-purpose LXC containers and VMs.
 
-**Proxmox**
+| Host | Type | Role |
+|------|------|------|
+| Shockwave | VM | Agent HQ, my self-hosted multi-agent platform |
+| Brainstorm | VM | Build host for Agent HQ |
+| Runamuck & Runabout | VMs | Samba Active Directory (ad.home.arpa) |
+| Teletraan | LXC | Language tools |
+| Homarr | LXC | Homarr launchpad |
+| Vectorsigma | LXC | Dashboards |
+| Alphatrion | LXC | Observability |
+| Grapple | LXC | Homelable |
+| Hound | LXC | Scanopy network discovery |
+| Overlord | LXC | Technitium DNS backups |
+| Rustbucket | LXC | Oxidized network config backups |
 
-Typical workloads include:
-- Core services  
-- Application and development VMs  
-- AI/ML support systems  
-- Utility containers and lab infrastructure  
+### Storage and Platform Services (TrueNAS SCALE)
 
-Both LXC and Docker-based services run in this environment depending on the task.
+TrueNAS SCALE (Reboot) provides ZFS-backed storage for the lab and now hosts a growing set of storage-adjacent apps, containers, and VMs.
 
-**Raspberry Pi Systems**
+Storage capabilities include:
+- ZFS pools and datasets  
+- Snapshots and replication  
+- NFS/iSCSI exports to Proxmox  
 
-In addition to Proxmox, several Raspberry Pi devices provide flexible compute for smaller projects and testing.
+Workloads hosted on TrueNAS:
 
-These run standard Linux images and are used for:
-- Containerized applications (via Docker)  
-- Lightweight services and API endpoints  
-- Prototyping automation scripts  
-- Network experiments  
-- Standalone tools that don’t require full VM resources  
+| Host | Type | Role |
+|------|------|------|
+| Jellyfin | App | Media server |
+| MinIO & MinIO Console | App | S3-compatible object storage |
+| Gitgard | Container | Git repositories |
+| Blurr | Container | Gitea runner |
+| Rewind | Container | Proxmox host backups |
+| Ravage | Container | Physical host backups |
+| Wheeljack | VM | Gitea runner |
+| Ironhide | VM | Web and TFTP server |
+| Ratchet | VM | Harbor container registry |
 
-The Pis operate independently from Proxmox but participate in the same segmentation model, allowing them to integrate cleanly into the broader environment.
+### Local AI Inference (Einstein)
+
+Einstein is a dedicated physical server for local LLM inference, with an NVIDIA GeForce RTX 5060 Ti (16 GB GDDR7) and 32 GB of DDR5 RAM. It runs [Basalt](https://github.com/jesdga95/basalt), a local inference engine built for NVIDIA Blackwell GPUs that serves models over OpenAI- and Anthropic-compatible APIs. It currently serves Inkling 2 Mini, Gemma 4, and Qwen 4. Basalt replaced my earlier Ollama and Open WebUI setup.
+
+### Infrastructure Services (Raspberry Pi)
+
+Core infrastructure services run on dedicated Raspberry Pi 5s, so DNS, DHCP, certificates, and monitoring stay independent of the virtualization stack and keep working during Proxmox or TrueNAS maintenance.
+
+| Host | Services |
+|------|----------|
+| Primus | Technitium DNS and Kea DHCP |
+| Uatu | Zabbix monitoring, plus ntopng and netflow2ng for NetFlow analysis |
+| Perceptor | Graylog centralized logging, OpenTelemetry, Arize Phoenix (LLM tracing and evaluation), and Mosquitto MQTT |
+| Hades | step-ca certificate authority (ACME) |
+| WPSD | DMR hotspot for amateur radio |
+
+The Pis participate in the same VLAN segmentation model as the rest of the lab.
 
 ### Docker Applications
 
 | Application(s) | Purpose | Repo |
 |----------------|---------|------|
 | ntopng & netflow2ng | network observability utilizing netflow | [Github](https://github.com/Smittyman50/ntopng-netflow2ng-homelab) |
-
-### Storage (TrueNAS SCALE)
-
-TrueNAS SCALE provides ZFS-backed storage for the lab.
-
-Capabilities include:
-- ZFS pools and datasets  
-- Snapshots and replication  
-- NFS/iSCSI exports to Proxmox  
-- Incus containers for storage-adjacent workloads  
-
-### Services
-
-Examples of services hosted in the lab:
-- Internal DNS/DHCP  
-- Certificate authority  
-- Monitoring and metrics collection  
-- File and object storage  
-- Local LLM inference (Ollama with Open WebUI)  
-- PKM automation and note processing  
-- Supporting APIs and utility scripts
 
 ---
 
@@ -158,7 +132,7 @@ Automation in the lab uses:
 - **Ansible** for configuring hosts and services  
 - **Python** for utility tooling and workflow automation  
 
-Infrastructure changes are executed through a CI/CD pipeline backed by self-hosted Gitea Runners. Code commits trigger automated workflows that perform Terraform plan/apply operations and Ansible playbook runs, enabling repeatable, version-controlled builds of VMs, containers, and services across the lab. This approach mirrors enterprise DevOps practices while maintaining full control over the toolchain and execution environment.
+Infrastructure changes are executed through a CI/CD pipeline backed by self-hosted Gitea runners (Blurr and Wheeljack), with container images stored in a private Harbor registry. Code commits trigger automated workflows that perform Terraform plan/apply operations and Ansible playbook runs, enabling repeatable, version-controlled builds of VMs, containers, and services across the lab. This approach mirrors enterprise DevOps practices while maintaining full control over the toolchain and execution environment.
 
 More detailed examples are available on the **[Network Design & Automation](./network-automation.md)** page.
 
