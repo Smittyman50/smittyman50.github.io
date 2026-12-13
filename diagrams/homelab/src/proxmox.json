@@ -5,40 +5,172 @@
     "title": "Proxmox VE Cluster Workloads",
     "locale": "en",
     "output": "out/homelab-proxmox.html",
-    "parentHref": "homelab-overview.html",
+    "parentHref": "homelab-overview.html?present=1",
     "quality_profile": "showcase"
   },
-  "layout": { "mode": "auto" },
+  "layout": {
+    "mode": "auto"
+  },
   "components": [
-    { "id": "brainstorm", "type": "backend", "label": "Brainstorm", "sublabel": "VM · Agent HQ builds · .34" },
-    { "id": "shockwave", "type": "backend", "label": "Shockwave", "sublabel": "VM · Agent HQ · .29", "tag": "agents",
-      "explanation": "Runs Agent HQ, a self-hosted multi-agent platform (FastAPI, LangGraph, PydanticAI, Postgres, Valkey, MQTT, MCP). Companion repo for the book Leading the Swarm." },
-    { "id": "basalt", "type": "external", "label": "Einstein · Basalt", "sublabel": "local LLM API · .20" },
-    { "id": "mqtt", "type": "messagebus", "label": "Perceptor · Mosquitto", "sublabel": "MQTT · .10" },
-    { "id": "runamuck", "type": "security", "label": "Runamuck", "sublabel": "VM · Samba AD · .21" },
-    { "id": "runabout", "type": "security", "label": "Runabout", "sublabel": "VM · Samba AD · .22" },
-    { "id": "overlord", "type": "backend", "label": "Overlord", "sublabel": "LXC · Technitium backup · .27" },
-    { "id": "primus", "type": "external", "label": "Primus · Technitium", "sublabel": "DNS · .3" },
-    { "id": "teletraan", "type": "backend", "label": "Teletraan", "sublabel": "LXC · language tools · .16" },
-    { "id": "homarr", "type": "frontend", "label": "Homarr", "sublabel": "LXC · launchpad · .18" },
-    { "id": "vectorsigma", "type": "frontend", "label": "Vectorsigma", "sublabel": "LXC · dashboards · .15" },
-    { "id": "alphatrion", "type": "backend", "label": "Alphatrion", "sublabel": "LXC · observability · .6" },
-    { "id": "grapple", "type": "frontend", "label": "Grapple", "sublabel": "LXC · Homelable · .32" },
-    { "id": "hound", "type": "security", "label": "Hound", "sublabel": "LXC · Scanopy · .33" },
-    { "id": "rustbucket", "type": "backend", "label": "Rustbucket", "sublabel": "LXC · Oxidized · .31", "explanation": "Runs Oxidized, which backs up network device configurations." }
+    {
+      "id": "brainstorm",
+      "type": "backend",
+      "label": "Brainstorm",
+      "sublabel": "VM \u00b7 Agent HQ builds \u00b7 .34"
+    },
+    {
+      "id": "shockwave",
+      "type": "backend",
+      "label": "Shockwave",
+      "sublabel": "VM \u00b7 Agent HQ \u00b7 .29",
+      "tag": "agents",
+      "explanation": "Runs Agent HQ, a self-hosted multi-agent platform (FastAPI, LangGraph, PydanticAI, Postgres, Valkey, MQTT, MCP). Companion repo for the book Leading the Swarm."
+    },
+    {
+      "id": "basalt",
+      "type": "external",
+      "label": "Einstein \u00b7 Basalt",
+      "sublabel": "local LLM API \u00b7 .20"
+    },
+    {
+      "id": "mqtt",
+      "type": "messagebus",
+      "label": "Perceptor \u00b7 Mosquitto",
+      "sublabel": "MQTT \u00b7 .10"
+    },
+    {
+      "id": "runamuck",
+      "type": "security",
+      "label": "Runamuck",
+      "sublabel": "VM \u00b7 Samba AD \u00b7 .21"
+    },
+    {
+      "id": "runabout",
+      "type": "security",
+      "label": "Runabout",
+      "sublabel": "VM \u00b7 Samba AD \u00b7 .22"
+    },
+    {
+      "id": "overlord",
+      "type": "backend",
+      "label": "Overlord",
+      "sublabel": "LXC \u00b7 Technitium backup \u00b7 .27"
+    },
+    {
+      "id": "primus",
+      "type": "external",
+      "label": "Primus \u00b7 Technitium",
+      "sublabel": "DNS \u00b7 .3"
+    },
+    {
+      "id": "teletraan",
+      "type": "backend",
+      "label": "Teletraan",
+      "sublabel": "LXC \u00b7 language tools \u00b7 .16"
+    },
+    {
+      "id": "homarr",
+      "type": "frontend",
+      "label": "Homarr",
+      "sublabel": "LXC \u00b7 launchpad \u00b7 .18"
+    },
+    {
+      "id": "vectorsigma",
+      "type": "frontend",
+      "label": "Vectorsigma",
+      "sublabel": "LXC \u00b7 dashboards \u00b7 .15"
+    },
+    {
+      "id": "alphatrion",
+      "type": "backend",
+      "label": "Alphatrion",
+      "sublabel": "LXC \u00b7 observability \u00b7 .6"
+    },
+    {
+      "id": "grapple",
+      "type": "frontend",
+      "label": "Grapple",
+      "sublabel": "LXC \u00b7 Homelable \u00b7 .32"
+    },
+    {
+      "id": "hound",
+      "type": "security",
+      "label": "Hound",
+      "sublabel": "LXC \u00b7 Scanopy \u00b7 .33"
+    },
+    {
+      "id": "rustbucket",
+      "type": "backend",
+      "label": "Rustbucket",
+      "sublabel": "LXC \u00b7 Oxidized \u00b7 .31",
+      "explanation": "Runs Oxidized, which backs up network device configurations."
+    }
   ],
   "boundaries": [
-    { "kind": "region", "label": "Proxmox VE cluster · PVE-1/2/3", "wraps": ["brainstorm", "shockwave", "runamuck", "runabout", "overlord", "teletraan", "homarr", "vectorsigma", "alphatrion", "grapple", "hound", "rustbucket"] }
+    {
+      "kind": "region",
+      "label": "Proxmox VE cluster \u00b7 PVE-1/2/3",
+      "wraps": [
+        "brainstorm",
+        "shockwave",
+        "runamuck",
+        "runabout",
+        "overlord",
+        "teletraan",
+        "homarr",
+        "vectorsigma",
+        "alphatrion",
+        "grapple",
+        "hound",
+        "rustbucket"
+      ]
+    }
   ],
   "connections": [
-    { "from": "brainstorm", "to": "shockwave", "label": "build + deploy", "variant": "emphasis" },
-    { "from": "shockwave", "to": "basalt", "label": "LLM API", "variant": "emphasis" },
-    { "from": "shockwave", "to": "mqtt", "label": "MQTT triggers", "variant": "dashed" },
-    { "from": "runamuck", "to": "runabout", "label": "AD replication" },
-    { "from": "overlord", "to": "primus", "label": "backup", "variant": "dashed" },
-    { "from": "hound", "to": "grapple", "label": "discovery", "variant": "dashed" }
+    {
+      "from": "brainstorm",
+      "to": "shockwave",
+      "label": "build + deploy",
+      "variant": "emphasis"
+    },
+    {
+      "from": "shockwave",
+      "to": "basalt",
+      "label": "LLM API",
+      "variant": "emphasis"
+    },
+    {
+      "from": "shockwave",
+      "to": "mqtt",
+      "label": "MQTT triggers",
+      "variant": "dashed"
+    },
+    {
+      "from": "runamuck",
+      "to": "runabout",
+      "label": "AD replication"
+    },
+    {
+      "from": "overlord",
+      "to": "primus",
+      "label": "backup",
+      "variant": "dashed"
+    },
+    {
+      "from": "hound",
+      "to": "grapple",
+      "label": "discovery",
+      "variant": "dashed"
+    }
   ],
   "cards": [
-    { "dot": "cyan", "title": "Cluster", "items": ["Three Proxmox VE nodes at 192.168.3.11, .12 and .13", "All addresses on the Servers VLAN, 192.168.3.0/24"] }
+    {
+      "dot": "cyan",
+      "title": "Cluster",
+      "items": [
+        "Three Proxmox VE nodes at 192.168.3.11, .12 and .13",
+        "All addresses on the Servers VLAN, 192.168.3.0/24"
+      ]
+    }
   ]
 }

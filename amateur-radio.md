@@ -10,10 +10,10 @@ last_updated: 2026-12-12
 This page outlines my amateur radio setup, how the radios tie into my computers and home lab, and the software I use for HF digital modes and APRS. Each radio in the station fills a specific role across HF and VHF/UHF operation.
 
 <iframe
-  src="./diagrams/radio/ham-shack.html"
+  src="./diagrams/radio/ham-shack.html?present=1"
   title="Ham Shack: Radios, Antennas and Software (interactive diagram)"
   loading="lazy"
-  style="width: 100%; height: 900px; border: 0; border-radius: 8px;"
+  style="display: block; width: 100%; max-width: 1191px; aspect-ratio: 1191 / 1040; height: auto; margin: 0 auto; border: 0; border-radius: 8px;"
 ></iframe>
 
 *Click any component for details. [Open the diagram full screen](./diagrams/radio/ham-shack.html).*

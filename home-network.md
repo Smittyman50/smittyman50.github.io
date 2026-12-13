@@ -11,10 +11,10 @@ This page outlines the design of my home network (SmittyNet) and the home lab th
 
 <div class="diagram-embed">
   <iframe
-    src="./diagrams/homelab/homelab-overview.html"
+    src="./diagrams/homelab/homelab-overview.html?present=1"
     title="SmittyNet Home Lab Overview (interactive diagram)"
     loading="lazy"
-    style="width: 100%; height: 820px; border: 0; border-radius: 8px;"
+    style="display: block; width: 100%; max-width: 1256px; aspect-ratio: 1256 / 944; height: auto; margin: 0 auto; border: 0; border-radius: 8px;"
   ></iframe>
 </div>
 
@@ -51,10 +51,10 @@ This structure keeps traffic organized and provides clear separation between tru
 CAPsMAN manages SSIDs, security settings, channel assignments, and power levels for all access points. VRRP is configured for the controller IP to keep AP management available during maintenance on my MikroTik CRS switches.
 
 <iframe
-  src="./diagrams/homelab/wireless-capsman.html"
+  src="./diagrams/homelab/wireless-capsman.html?present=1"
   title="SmittyNet Wireless: CAPsMAN with VRRP (interactive diagram)"
   loading="lazy"
-  style="width: 100%; height: 720px; border: 0; border-radius: 8px;"
+  style="display: block; width: 100%; max-width: 1354px; aspect-ratio: 1354 / 626; height: auto; margin: 0 auto; border: 0; border-radius: 8px;"
 ></iframe>
 
 *[Open the wireless diagram full screen](./diagrams/homelab/wireless-capsman.html).*

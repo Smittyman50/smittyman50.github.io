@@ -16,10 +16,10 @@ This page highlights how I use Obsidian, PARA + Zettelkasten principles, and AI-
 My knowledge system combines Obsidian’s flexibility with PARA for structure, Zettelkasten for idea development, and locally run AI models for synthesis and retrieval. This creates an environment where information flows smoothly from capture to long-term understanding.
 
 <iframe
-  src="./diagrams/knowledge/second-brain.html"
+  src="./diagrams/knowledge/second-brain.html?present=1"
   title="Second Brain Architecture (interactive diagram)"
   loading="lazy"
-  style="width: 100%; height: 1000px; border: 0; border-radius: 8px;"
+  style="display: block; width: 100%; max-width: 785px; aspect-ratio: 785 / 1354; height: auto; margin: 0 auto; border: 0; border-radius: 8px;"
 ></iframe>
 
 *Figure: High-level architecture showing how notes flow from capture through Zettelkasten and PARA, and how Agent HQ consumes the vault through Git. [Open full screen](./diagrams/knowledge/second-brain.html).*
@@ -155,10 +155,10 @@ via:
 - Basalt's OpenAI- and Anthropic-compatible API endpoints
 
 <iframe
-  src="./diagrams/knowledge/pkm-local-llm.html"
+  src="./diagrams/knowledge/pkm-local-llm.html?present=1"
   title="Obsidian + Local LLM Architecture (interactive diagram)"
   loading="lazy"
-  style="width: 100%; height: 820px; border: 0; border-radius: 8px;"
+  style="display: block; width: 100%; max-width: 729px; aspect-ratio: 729 / 920; height: auto; margin: 0 auto; border: 0; border-radius: 8px;"
 ></iframe>
 
 *Figure: Integration between Obsidian, Companion, Text Generator, Agent HQ, and local LLMs served by Basalt in my home lab. [Open full screen](./diagrams/knowledge/pkm-local-llm.html).*

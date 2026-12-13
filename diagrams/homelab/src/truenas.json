@@ -5,7 +5,7 @@
     "title": "Reboot \u00b7 TrueNAS SCALE Workloads",
     "locale": "en",
     "output": "out/homelab-truenas.html",
-    "parentHref": "homelab-overview.html",
+    "parentHref": "homelab-overview.html?present=1",
     "quality_profile": "showcase"
   },
   "layout": {
