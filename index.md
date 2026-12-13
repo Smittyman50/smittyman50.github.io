@@ -22,7 +22,7 @@ This site is organized into a few focus areas:
 - **[Home Network & Home Lab](./home-network.md)**  
   The design of my home network and lab, including switching, VLANs, Proxmox, TrueNAS, and Raspberry Pi systems.
 - **[Amateur Radio](./amateur-radio.md)**  
-  My radio setup, APRS/Direwolf configuration, digital modes, and supporting scripts for packet and signal work.
+  My radio setup, APRS with Graywolf, and HF digital modes with WSJT-X.
 
 
 ---

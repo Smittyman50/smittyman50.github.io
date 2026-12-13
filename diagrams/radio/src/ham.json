@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Ham Shack \u00b7 Radios, Antennas and Software",
+    "locale": "en",
+    "output": "out/ham-shack.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r8",
+      "type": "external",
+      "label": "Cushcraft R8",
+      "sublabel": "HF vertical"
+    },
+    {
+      "id": "x50a1",
+      "type": "external",
+      "label": "Diamond X50A",
+      "sublabel": "VHF/UHF \u00b7 APRS"
+    },
+    {
+      "id": "x50a2",
+      "type": "external",
+      "label": "Diamond X50A",
+      "sublabel": "VHF/UHF \u00b7 voice"
+    },
+    {
+      "id": "mc750",
+      "type": "external",
+      "label": "JNCRadio MC-750",
+      "sublabel": "portable HF"
+    },
+    {
+      "id": "ic7300",
+      "type": "backend",
+      "label": "Icom IC-7300",
+      "sublabel": "HF \u00b7 FT8/FT4, SSB"
+    },
+    {
+      "id": "ftm",
+      "type": "backend",
+      "label": "Yaesu FTM-3200DR",
+      "sublabel": "2m \u00b7 APRS"
+    },
+    {
+      "id": "tmd700",
+      "type": "backend",
+      "label": "Kenwood TM-D700A",
+      "sublabel": "VHF/UHF \u00b7 repeaters"
+    },
+    {
+      "id": "digirig1",
+      "type": "messagebus",
+      "label": "Digirig Mobile",
+      "sublabel": "audio + CAT interface"
+    },
+    {
+      "id": "soundwave",
+      "type": "frontend",
+      "label": "Soundwave",
+      "sublabel": "Linux desktop \u00b7 Graywolf, WSJT-X",
+      "explanation": "Linux desktop in the shack. Graywolf provides the software modem, digipeater, iGate and APRS messaging; WSJT-X runs HF digital modes (FT8/FT4) through the IC-7300."
+    },
+    {
+      "id": "g90",
+      "type": "backend",
+      "label": "Xiegu G90",
+      "sublabel": "portable HF"
+    },
+    {
+      "id": "digirig2",
+      "type": "messagebus",
+      "label": "Digirig Mobile",
+      "sublabel": "audio + CAT interface"
+    },
+    {
+      "id": "laptop",
+      "type": "frontend",
+      "label": "Linux laptop",
+      "sublabel": "Graywolf, WSJT-X"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Shack",
+      "wraps": [
+        "ic7300",
+        "ftm",
+        "tmd700",
+        "digirig1",
+        "soundwave"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Portable kit",
+      "wraps": [
+        "g90",
+        "digirig2",
+        "laptop"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "r8",
+      "to": "ic7300",
+      "label": "coax \u00b7 SP1000",
+      "variant": "emphasis"
+    },
+    {
+      "from": "x50a1",
+      "to": "ftm",
+      "label": "coax \u00b7 SP1000",
+      "variant": "emphasis"
+    },
+    {
+      "from": "x50a2",
+      "to": "tmd700",
+      "label": "coax \u00b7 SP1000",
+      "variant": "emphasis"
+    },
+    {
+      "from": "mc750",
+      "to": "g90",
+      "label": "coax",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ftm",
+      "to": "digirig1",
+      "label": "audio + CAT"
+    },
+    {
+      "from": "digirig1",
+      "to": "soundwave",
+      "label": "USB"
+    },
+    {
+      "from": "ic7300",
+      "to": "soundwave",
+      "label": "USB CAT + audio"
+    },
+    {
+      "from": "g90",
+      "to": "digirig2",
+      "label": "audio + CAT"
+    },
+    {
+      "from": "digirig2",
+      "to": "laptop",
+      "label": "USB"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cabling",
+      "items": [
+        "KMR400 coax from each fixed antenna",
+        "Diamond SP1000 lightning arrestor on every fixed feedline, each grounded",
+        "Radios bonded to a common grounding bar"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Software",
+      "items": [
+        "Graywolf: software modem, digipeater, iGate and APRS messaging",
+        "WSJT-X: FT8/FT4 on HF"
+      ]
+    }
+  ]
+}
