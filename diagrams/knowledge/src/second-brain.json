@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Second Brain Architecture",
+    "locale": "en",
+    "output": "out/second-brain.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "media", "type": "external", "label": "Books, videos, websites", "sublabel": "information I consume" },
+    { "id": "ideas", "type": "external", "label": "Thoughts and ideas", "sublabel": "things that catch my interest" },
+    { "id": "lit", "type": "frontend", "label": "Literature notes", "sublabel": "Inbox · summaries of sources" },
+    { "id": "fleeting", "type": "frontend", "label": "Fleeting notes", "sublabel": "Inbox · raw captures" },
+    { "id": "perm", "type": "backend", "label": "Permanent notes", "sublabel": "distilled atomic ideas" },
+    { "id": "relate", "type": "backend", "label": "Relate to knowledge", "sublabel": "bidirectional links" },
+    { "id": "para", "type": "database", "label": "PARA structure", "sublabel": "Projects · Areas · Resources · Archives" },
+    { "id": "git", "type": "database", "label": "Vault Git repo", "sublabel": "versioned notes" },
+    { "id": "agenthq", "type": "backend", "label": "Agent HQ", "sublabel": "knowledge agents", "tag": "homelab",
+      "explanation": "My self-hosted multi-agent platform consumes the vault as knowledge via Git. Agents review notes with me and look for patterns in my thinking that I may have missed." },
+    { "id": "basalt", "type": "external", "label": "Basalt on Einstein", "sublabel": "local LLM inference" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Obsidian vault", "wraps": ["lit", "fleeting", "perm", "relate", "para"] }
+  ],
+  "connections": [
+    { "from": "media", "to": "lit", "label": "capture" },
+    { "from": "ideas", "to": "fleeting", "label": "capture" },
+    { "from": "lit", "to": "perm", "label": "distill", "variant": "emphasis" },
+    { "from": "fleeting", "to": "perm", "label": "distill", "variant": "emphasis" },
+    { "from": "perm", "to": "relate", "label": "link", "variant": "emphasis" },
+    { "from": "relate", "to": "para", "label": "file", "variant": "emphasis" },
+    { "from": "para", "to": "git", "label": "commit + push" },
+    { "from": "git", "to": "agenthq", "label": "pull as knowledge" },
+    { "from": "agenthq", "to": "basalt", "label": "LLM API", "variant": "dashed" },
+    { "from": "agenthq", "to": "para", "label": "reviews + patterns", "variant": "dashed" }
+  ]
+}

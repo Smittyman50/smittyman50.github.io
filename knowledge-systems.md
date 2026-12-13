@@ -7,7 +7,7 @@ last_updated: 2026-12-12
 
 # Knowledge Systems & Second Brain
 
-This page highlights how I use Obsidian, PARA + Zettelkasten principles, and AI-augmented workflows to build a structured, resilient knowledge system. My setup integrates local LLMs running in my homelab, automated note pipelines, and a tightly linked network of evergreen notes that support learning, research, and design work.
+This page highlights how I use Obsidian, PARA + Zettelkasten principles, and AI-augmented workflows to build a structured, resilient knowledge system. My setup integrates local LLMs running in my homelab, AI agents that work with my notes through Agent HQ, automated note pipelines, and a tightly linked network of evergreen notes that support learning, research, and design work.
 
 ---
 
@@ -15,9 +15,14 @@ This page highlights how I use Obsidian, PARA + Zettelkasten principles, and AI-
 
 My knowledge system combines Obsidian’s flexibility with PARA for structure, Zettelkasten for idea development, and locally run AI models for synthesis and retrieval. This creates an environment where information flows smoothly from capture to long-term understanding.
 
-![Second Brain Architecture Diagram](./images/knowledge/second-brain-architecture.png)
+<iframe
+  src="./diagrams/knowledge/second-brain.html"
+  title="Second Brain Architecture (interactive diagram)"
+  loading="lazy"
+  style="width: 100%; height: 1000px; border: 0; border-radius: 8px;"
+></iframe>
 
-*Figure: High-level architecture showing how PARA, Zettelkasten, and AI tools interact.*
+*Figure: High-level architecture showing how notes flow from capture through Zettelkasten and PARA, and how Agent HQ consumes the vault through Git. [Open full screen](./diagrams/knowledge/second-brain.html).*
 
 ---
 
@@ -129,11 +134,12 @@ AI plays a central role in accelerating synthesis and retrieval.
 - Context-aware suggestions  
 - Real-time ideation while writing  
 
-### **Msty.AI Contextual Retrieval**
-- Embedding-based semantic search  
-- Knowledge stack querying  
-- Automatic resurfacing of related notes  
-- Local inference through Basalt  
+### **Agent HQ Knowledge Agents**
+My vault is versioned in Git, and [Agent HQ](https://github.com/Smittyman50/agent-hq), my self-hosted multi-agent platform, consumes it as knowledge. This lets me:
+- Review notes together with an agent  
+- Detect patterns in my thinking that I may have missed  
+- Resurface related notes and ideas across projects and areas  
+- Keep all inference local through Basalt  
 
 ### **Local LLM Integration (Homelab)**
 Running models such as:
@@ -155,7 +161,7 @@ via:
   style="width: 100%; height: 820px; border: 0; border-radius: 8px;"
 ></iframe>
 
-*Figure: Integration between Obsidian, Msty, Companion, Text Generator, and local LLMs served by Basalt in my home lab. [Open full screen](./diagrams/knowledge/pkm-local-llm.html).*
+*Figure: Integration between Obsidian, Companion, Text Generator, Agent HQ, and local LLMs served by Basalt in my home lab. [Open full screen](./diagrams/knowledge/pkm-local-llm.html).*
 
 ---
 
@@ -207,7 +213,7 @@ Captures:
 - **Zettelkasten method**  
 - **PARA organizational structure**  
 - **Text Generator & Companion plugins**  
-- **Msty.AI retrieval engine**  
+- **Agent HQ, consuming the vault via Git**  
 - **Local LLMs via Basalt**  
 - **Proxmox VE & TrueNAS SCALE**  
 - **Incus & LXC containers**  

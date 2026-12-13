@@ -30,24 +30,26 @@
       "sublabel": "custom prompts"
     },
     {
-      "id": "stacks",
-      "type": "database",
-      "label": "Msty Knowledge Stacks",
-      "sublabel": "embeddings + RAG"
-    },
-    {
-      "id": "msty",
-      "type": "frontend",
-      "label": "Msty.AI",
-      "sublabel": "contextual retrieval"
-    },
-    {
       "id": "basalt",
       "type": "backend",
       "label": "Basalt on Einstein",
       "sublabel": "Inkling 2 Mini \u00b7 Gemma 4 \u00b7 Qwen 4",
       "tag": "homelab",
       "explanation": "Basalt is a local inference engine for NVIDIA Blackwell GPUs, running on Einstein, a dedicated physical server with an RTX 5060 Ti (16 GB). It serves Inkling 2 Mini, Gemma 4 and Qwen 4 over OpenAI- and Anthropic-compatible APIs. It replaced Ollama and Open WebUI."
+    },
+    {
+      "id": "git",
+      "type": "database",
+      "label": "Vault Git repo",
+      "sublabel": "versioned notes"
+    },
+    {
+      "id": "agenthq",
+      "type": "backend",
+      "label": "Agent HQ",
+      "sublabel": "Shockwave \u00b7 knowledge agents",
+      "tag": "homelab",
+      "explanation": "Consumes the Obsidian vault as knowledge via Git, so agents can review notes with me and detect patterns in my thinking that I may have missed."
     }
   ],
   "boundaries": [
@@ -64,7 +66,8 @@
       "kind": "security-group",
       "label": "Home lab \u00b7 Servers VLAN",
       "wraps": [
-        "basalt"
+        "basalt",
+        "agenthq"
       ]
     }
   ],
@@ -93,19 +96,19 @@
     },
     {
       "from": "notes",
-      "to": "stacks",
-      "label": "permanent notes",
+      "to": "git",
+      "label": "commit + push",
       "variant": "dashed"
     },
     {
-      "from": "stacks",
-      "to": "msty",
-      "label": "RAG context"
+      "from": "git",
+      "to": "agenthq",
+      "label": "knowledge"
     },
     {
-      "from": "msty",
+      "from": "agenthq",
       "to": "basalt",
-      "label": "OpenAI API",
+      "label": "LLM API",
       "variant": "emphasis"
     }
   ]
