@@ -77,9 +77,10 @@
       "id": "apo1",
       "type": "frontend",
       "label": "SmittyNetAP-O-1",
-      "sublabel": "wAP ax \u00b7 outdoor",
+      "sublabel": "wAP ax \u00b7 planned \u00b7 192.168.2.25",
       "row": 2,
-      "col": 0
+      "col": 0,
+      "explanation": "Not deployed yet. Will join CAPsMAN like the other APs at 192.168.2.25."
     },
     {
       "id": "apo2",
@@ -150,7 +151,7 @@
     {
       "from": "vip",
       "to": "apo1",
-      "variant": "security"
+      "variant": "dashed"
     },
     {
       "from": "vip",
