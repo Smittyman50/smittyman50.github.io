@@ -31,7 +31,7 @@ SmittyNet provides the core network services for the house and the lab. It inclu
 - OPNsense firewall (SmittyNet-FW1) between the Starlink uplink and the core network: perimeter firewall and WireGuard VPN for remote access
 - MikroTik CRS switches (L2/L3 switching and inter-VLAN routing)
 - DMZ firewall on SmittyNetL3-Sw1 between the core and SmittyNet-FW1
-- VLAN firewalling on SmittyNetL3-Sw1 that limits untrusted VLANs (guest, utility, IoT) to Internet access only, with no access to other internal VLANs
+- VLAN firewalling on SmittyNetL3-Sw1 that limits untrusted VLANs (VLAN 22 IoT/utility and VLAN 23 guest) to Internet access only, with no access to other internal VLANs
 - CAPsMAN for centralized AP control
 - Trunked VLANs to Proxmox nodes and TrueNAS
 - VLAN Segmentation for management, servers, IoT, media, and user devices
@@ -43,7 +43,7 @@ SmittyNet provides the core network services for the house and the lab. It inclu
 | 10 | Network Management (Switches, Routers, APs, etc.); Native VLAN for trunking |
 | 20 | Client Devices (Desktops, Laptops, SmartPhones, etc.) |
 | 21 | Servers (Proxmox Hosts, Linux Servers, TrueNAS Server, etc.) |
-| 22 | IoT Devices (Home Appliances, Smart Thermostat, Cameras, etc.) |
+| 22 | IoT / Utility Devices (Home Appliances, Smart Thermostat, Cameras, etc.) |
 | 23 | Guest Devices |
 | 24 | Media Devices (Fire TVs, Roku TVs, Amazon Echo Devices, etc.) |
 
