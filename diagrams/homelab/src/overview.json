@@ -21,17 +21,17 @@
       "id": "fw1",
       "type": "security",
       "label": "SmittyNet-FW1",
-      "sublabel": "OPNsense firewall",
+      "sublabel": "OPNsense + WireGuard",
       "tag": "edge",
-      "explanation": "OPNsense firewall at the network edge, between the Starlink uplink and SmittyNetL3-Sw1. Handles all firewalling for SmittyNet, so the MikroTik core can focus on L3 switching."
+      "explanation": "OPNsense firewall at the network edge, between the Starlink uplink and SmittyNetL3-Sw1. Perimeter firewall for SmittyNet and WireGuard VPN for remote access to the home network."
     },
     {
       "id": "sw1",
-      "type": "backend",
+      "type": "security",
       "label": "SmittyNetL3-Sw1",
-      "sublabel": "CRS326 L3 switching",
+      "sublabel": "CRS326 L3 + DMZ firewall",
       "tag": "core",
-      "explanation": "MikroTik CRS326-24G-2S+ dedicated to L3 switching: inter-VLAN routing, DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu. Firewalling now runs on SmittyNet-FW1."
+      "explanation": "MikroTik CRS326-24G-2S+. L3 switching and inter-VLAN routing, plus the DMZ firewall between itself and SmittyNet-FW1. Firewalls untrusted VLANs such as guest and utility so they can reach only the Internet, not other internal VLANs. DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu."
     },
     {
       "id": "sw2",
