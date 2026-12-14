@@ -1,13 +1,13 @@
 ---
 layout: default
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 ---
 
 [← Back to Home](./index.md)
 
 # Home Network & Home Lab
 
-This page outlines the design of my home network (SmittyNet) and the home lab that runs inside it. The interactive diagram below shows how the core MikroTik network connects the lab platforms: the Proxmox cluster, the TrueNAS SCALE server, the Einstein GPU server, and the Raspberry Pi infrastructure services.
+This page outlines the design of my home network (SmittyNet) and the home lab that runs inside it. The interactive diagram below shows how Internet traffic from Starlink passes through an OPNsense firewall into the core MikroTik network, and how that network connects the lab platforms: the Proxmox cluster, the TrueNAS SCALE server, the Einstein GPU server, and the Raspberry Pi infrastructure services.
 
 <div class="diagram-embed">
   <iframe
@@ -24,11 +24,12 @@ This page outlines the design of my home network (SmittyNet) and the home lab th
 
 ## Home Network (SmittyNet)
 
-SmittyNet provides the core network services for the house and the lab. It includes the switching fabric, the router/firewall, and wireless management using MikroTik’s CAPsMAN.
+SmittyNet provides the core network services for the house and the lab. It includes the OPNsense edge firewall, the MikroTik L3 switching fabric, and wireless management using MikroTik’s CAPsMAN.
 
 ### Core Components
 
-- MikroTik CRS switches (Switching, Routing, Firewalling)
+- OPNsense firewall (SmittyNet-FW1) between the Starlink uplink and the core network, handling all firewalling
+- MikroTik CRS switches (L2/L3 switching and inter-VLAN routing)
 - CAPsMAN for centralized AP control
 - Trunked VLANs to Proxmox nodes and TrueNAS
 - VLAN Segmentation for management, servers, IoT, media, and user devices

@@ -18,12 +18,20 @@
       "sublabel": "WAN uplink"
     },
     {
-      "id": "sw1",
+      "id": "fw1",
       "type": "security",
+      "label": "SmittyNet-FW1",
+      "sublabel": "OPNsense firewall",
+      "tag": "edge",
+      "explanation": "OPNsense firewall at the network edge, between the Starlink uplink and SmittyNetL3-Sw1. Handles all firewalling for SmittyNet, so the MikroTik core can focus on L3 switching."
+    },
+    {
+      "id": "sw1",
+      "type": "backend",
       "label": "SmittyNetL3-Sw1",
-      "sublabel": "CRS326 routing + firewall",
+      "sublabel": "CRS326 L3 switching",
       "tag": "core",
-      "explanation": "MikroTik CRS326-24G-2S+. Inter-VLAN routing, IPv4/IPv6 firewall, DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu."
+      "explanation": "MikroTik CRS326-24G-2S+ dedicated to L3 switching: inter-VLAN routing, DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu. Firewalling now runs on SmittyNet-FW1."
     },
     {
       "id": "sw2",
@@ -96,8 +104,14 @@
   "connections": [
     {
       "from": "wan",
-      "to": "sw1",
+      "to": "fw1",
       "label": "Internet",
+      "variant": "emphasis"
+    },
+    {
+      "from": "fw1",
+      "to": "sw1",
+      "label": "LAN",
       "variant": "emphasis"
     },
     {
