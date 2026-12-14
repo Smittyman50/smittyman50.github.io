@@ -31,7 +31,7 @@
       "label": "SmittyNetL3-Sw1",
       "sublabel": "CRS326 L3 + DMZ firewall",
       "tag": "core",
-      "explanation": "MikroTik CRS326-24G-2S+. L3 switching and inter-VLAN routing, plus the DMZ firewall between itself and SmittyNet-FW1. Firewalls untrusted VLANs (22 IoT/utility and 23 guest) so they can reach only the Internet, not other internal VLANs. DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu."
+      "explanation": "MikroTik CRS326-24G-2S+. L3 switching and inter-VLAN routing, plus the DMZ firewall between itself and SmittyNet-FW1. Firewalls untrusted VLANs (22 IoT/utility, 23 guest, 24 media) so they can reach only the Internet, not other internal VLANs. DHCP relay to Kea on Primus, kid control, backup CAPsMAN controller. Exports NetFlow to Uatu."
     },
     {
       "id": "sw2",
